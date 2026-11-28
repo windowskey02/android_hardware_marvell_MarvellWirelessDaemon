@@ -136,7 +136,7 @@ static const char* BT_DRIVER_DEV_NAME    = "/dev/mbtchar0";
 static const char* FM_DRIVER_DEV_NAME    = "/dev/mfmchar0";
 static const char* NFC_DRIVER_DEV_NAME   = "/dev/mnfcchar0";
 
-#define WIRELESS_POWER_SET_PATH "/sys/devices/platform/sd8x-rfkill/pwr_ctrl"
+#define WIRELESS_POWER_SET_PATH "/sys/devices/platform/sd8x-rfkill.16/pwr_ctrl"
 #define SDIO_DEVICE_PATH        "/sys/bus/sdio/devices/mmc2:0001:1/device"
 #define MRVL_PROP_WL_RECOVERY   "persist.sys.mrvl_wl_recovery"
 
@@ -1056,10 +1056,10 @@ int mrvl_sd8xxx_force_poweroff()
 	if ( atoi(buffer) )
 	{
 		ALOGE("mrvl_sd8xxx_force_poweroff");
-		ret = system("echo 0 > /sys/devices/platform/sd8x-rfkill/pwr_ctrl");
+		ret = system("echo 0 > /sys/devices/platform/sd8x-rfkill.16/pwr_ctrl");
 		if ( ret )
 		{
-			ALOGE("---------echo 0 > /sys/devices/platform/sd8x-rfkill/pwr_ctrl, ret: 0x%x, strerror: %s", ret, strerror(errno));
+			ALOGE("---------echo 0 > /sys/devices/platform/sd8x-rfkill.16/pwr_ctrl, ret: 0x%x, strerror: %s", ret, strerror(errno));
 		}
 		else
 		{
